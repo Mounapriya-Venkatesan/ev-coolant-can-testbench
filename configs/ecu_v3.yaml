@@ -1,0 +1,10 @@
+# v2 plus an earlier, stronger chiller strategy. v2 failed R1 (41.0 C) in TC02 because at
+# 35 C ambient the chiller can remove only ~6.8 kW against 8 kW of charge heat.
+name: v3
+valve_rate_aware: true
+flow_check_mode: expected
+hold_last_plausible: true
+pressure_comp_pump_head: true
+chiller_on_c: 32
+chiller_off_c: 28
+comp_gain_pct_per_k: 30

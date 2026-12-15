@@ -1,0 +1,140 @@
+# Validation suite for the thermal ECU. Each case runs the plant, the CAN bus and the
+# ECU in closed loop, injects any listed faults, and checks the pass/fail criteria.
+# Requirement IDs (R1-R9) are defined in README.md.
+cases:
+  - id: TC01
+    name: Nominal drive, 25 C ambient
+    req: [R2, R9]
+    duration_s: 1200
+    ambient_c: 25
+    t_batt0_c: 28
+    heat_w: [[0, 2000]]
+    criteria:
+      - {type: no_dtc}
+      - {type: no_derate}
+      - {type: max_batt_temp_below, value: 35}
+
+  - id: TC02
+    name: 8 kW fast charge at 35 C ambient
+    req: [R1, R2, R9]
+    duration_s: 1800
+    ambient_c: 35
+    t_batt0_c: 30
+    heat_w: [[0, 8000], [1500, 0]]
+    criteria:
+      - {type: max_batt_temp_below, value: 40}
+      - {type: mode_reached, mode: CHILLER}
+      - {type: no_dtc}
+      - {type: no_derate}
+
+  - id: TC03
+    name: Pump stalls during fast charge
+    req: [R3]
+    duration_s: 900
+    ambient_c: 35
+    t_batt0_c: 30
+    heat_w: [[0, 8000]]
+    faults: {pump_stall_at: 600}
+    criteria:
+      - {type: dtc_within, dtc: PUMP_FLOW_LOW, after: 600, within: 1.5}
+      - {type: derate_at_least, value: 50}
+      - {type: only_dtcs, dtcs: [PUMP_FLOW_LOW, OVERTEMP]}
+
+  - id: TC04
+    name: Valve stuck in radiator position when chiller is needed
+    req: [R6]
+    duration_s: 120
+    ambient_c: 35
+    t_batt0_c: 36
+    heat_w: [[0, 8000]]
+    faults: {valve_stuck_at: 0}
+    criteria:
+      - {type: dtc_within, dtc: VALVE_STUCK, after: 0, within: 3.0}
+      - {type: only_dtcs, dtcs: [VALVE_STUCK]}
+
+  - id: TC05
+    name: Battery temperature sensor shorts high (reads 150 C)
+    req: [R4, R7]
+    duration_s: 600
+    ambient_c: 25
+    t_batt0_c: 30
+    heat_w: [[0, 2000]]
+    faults: {batt_sensor_at: 300, batt_sensor_value_c: 150}
+    criteria:
+      - {type: dtc_within, dtc: SENSOR_T, after: 300, within: 1.0}
+      - {type: only_dtcs, dtcs: [SENSOR_T]}
+      - {type: no_derate}
+      - {type: mode_at_end, mode: SAFE}
+
+  - id: TC06
+    name: Battery temperature sensor open (reads -40 C)
+    req: [R4]
+    duration_s: 600
+    ambient_c: 25
+    t_batt0_c: 30
+    heat_w: [[0, 2000]]
+    faults: {batt_sensor_at: 300, batt_sensor_value_c: -40}
+    criteria:
+      - {type: dtc_within, dtc: SENSOR_T, after: 300, within: 1.0}
+      - {type: only_dtcs, dtcs: [SENSOR_T]}
+      - {type: mode_at_end, mode: SAFE}
+
+  - id: TC07
+    name: THERM_SENS_1 frames stop (lost CAN node)
+    req: [R5]
+    duration_s: 600
+    ambient_c: 25
+    t_batt0_c: 30
+    heat_w: [[0, 2000]]
+    bus_faults: {drop_ids: {0x310: [300, null]}}
+    criteria:
+      - {type: dtc_within, dtc: CAN_TIMEOUT, after: 300, within: 0.5}
+      - {type: only_dtcs, dtcs: [CAN_TIMEOUT]}
+      - {type: mode_at_end, mode: SAFE}
+
+  - id: TC08
+    name: THERM_SENS_2 rolling counter freezes
+    req: [R5]
+    duration_s: 600
+    ambient_c: 25
+    t_batt0_c: 30
+    heat_w: [[0, 2000]]
+    bus_faults: {freeze_counter: {0x311: 300}}
+    criteria:
+      - {type: dtc_within, dtc: COUNTER_ERR, after: 300, within: 1.0}
+      - {type: only_dtcs, dtcs: [COUNTER_ERR]}
+
+  - id: TC09
+    name: Slow coolant leak
+    req: [R8]
+    duration_s: 1200
+    ambient_c: 25
+    t_batt0_c: 30
+    heat_w: [[0, 2000]]
+    faults: {leak_at: 300, leak_kpa_per_s: 0.1}
+    criteria:
+      - {type: dtc_before_flow_loss, dtc: LOW_PRESSURE, after: 300, loss_frac: 0.1}
+      - {type: derate_at_least, value: 50}
+
+  - id: TC10
+    name: Compressor fails during fast charge
+    req: [R7]
+    duration_s: 1800
+    ambient_c: 35
+    t_batt0_c: 30
+    heat_w: [[0, 8000]]
+    faults: {compressor_fail_at: 0}
+    criteria:
+      - {type: derate_before_temp, temp: 45}
+      - {type: only_dtcs, dtcs: [OVERTEMP]}
+
+  - id: TC11
+    name: Cold start at -10 C ambient
+    req: [R2, R9]
+    duration_s: 900
+    ambient_c: -10
+    t_batt0_c: 0
+    heat_w: [[0, 2000]]
+    criteria:
+      - {type: compressor_never_on}
+      - {type: no_dtc}

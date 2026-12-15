@@ -1,0 +1,142 @@
+[
+  {
+    "ambient_c": 25.0,
+    "heat_kw": 4.0,
+    "max_batt_c": 31.92,
+    "max_derate_pct": 0.0,
+    "meets_limit": true
+  },
+  {
+    "ambient_c": 25.0,
+    "heat_kw": 6.0,
+    "max_batt_c": 32.15,
+    "max_derate_pct": 0.0,
+    "meets_limit": true
+  },
+  {
+    "ambient_c": 25.0,
+    "heat_kw": 8.0,
+    "max_batt_c": 32.68,
+    "max_derate_pct": 0.0,
+    "meets_limit": true
+  },
+  {
+    "ambient_c": 25.0,
+    "heat_kw": 10.0,
+    "max_batt_c": 41.46,
+    "max_derate_pct": 0.0,
+    "meets_limit": false
+  },
+  {
+    "ambient_c": 30.0,
+    "heat_kw": 4.0,
+    "max_batt_c": 31.99,
+    "max_derate_pct": 0.0,
+    "meets_limit": true
+  },
+  {
+    "ambient_c": 30.0,
+    "heat_kw": 6.0,
+    "max_batt_c": 32.32,
+    "max_derate_pct": 0.0,
+    "meets_limit": true
+  },
+  {
+    "ambient_c": 30.0,
+    "heat_kw": 8.0,
+    "max_batt_c": 35.37,
+    "max_derate_pct": 0.0,
+    "meets_limit": true
+  },
+  {
+    "ambient_c": 30.0,
+    "heat_kw": 10.0,
+    "max_batt_c": 43.38,
+    "max_derate_pct": 21.5,
+    "meets_limit": false
+  },
+  {
+    "ambient_c": 35.0,
+    "heat_kw": 4.0,
+    "max_batt_c": 32.14,
+    "max_derate_pct": 0.0,
+    "meets_limit": true
+  },
+  {
+    "ambient_c": 35.0,
+    "heat_kw": 6.0,
+    "max_batt_c": 32.54,
+    "max_derate_pct": 0.0,
+    "meets_limit": true
+  },
+  {
+    "ambient_c": 35.0,
+    "heat_kw": 8.0,
+    "max_batt_c": 38.23,
+    "max_derate_pct": 0.0,
+    "meets_limit": true
+  },
+  {
+    "ambient_c": 35.0,
+    "heat_kw": 10.0,
+    "max_batt_c": 44.22,
+    "max_derate_pct": 31.0,
+    "meets_limit": false
+  },
+  {
+    "ambient_c": 40.0,
+    "heat_kw": 4.0,
+    "max_batt_c": 32.21,
+    "max_derate_pct": 0.0,
+    "meets_limit": true
+  },
+  {
+    "ambient_c": 40.0,
+    "heat_kw": 6.0,
+    "max_batt_c": 32.73,
+    "max_derate_pct": 0.0,
+    "meets_limit": true
+  },
+  {
+    "ambient_c": 40.0,
+    "heat_kw": 8.0,
+    "max_batt_c": 41.14,
+    "max_derate_pct": 0.0,
+    "meets_limit": false
+  },
+  {
+    "ambient_c": 40.0,
+    "heat_kw": 10.0,
+    "max_batt_c": 44.84,
+    "max_derate_pct": 40.0,
+    "meets_limit": false
+  },
+  {
+    "ambient_c": 45.0,
+    "heat_kw": 4.0,
+    "max_batt_c": 32.42,
+    "max_derate_pct": 0.0,
+    "meets_limit": true
+  },
+  {
+    "ambient_c": 45.0,
+    "heat_kw": 6.0,
+    "max_batt_c": 35.08,
+    "max_derate_pct": 0.0,
+    "meets_limit": true
+  },
+  {
+    "ambient_c": 45.0,
+    "heat_kw": 8.0,
+    "max_batt_c": 43.35,
+    "max_derate_pct": 20.0,
+    "meets_limit": false
+  },
+  {
+    "ambient_c": 45.0,
+    "heat_kw": 10.0,
+    "max_batt_c": 45.39,
+    "max_derate_pct": 46.5,
+    "meets_limit": false
+  }
+]

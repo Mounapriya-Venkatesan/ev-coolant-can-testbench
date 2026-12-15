@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+reports/*/*.csv
+reports/*/*.asc
+!reports/v3/TC07.asc
+reports/ci/
+reports/run/
+!reports/sweep_v3/sweep.csv

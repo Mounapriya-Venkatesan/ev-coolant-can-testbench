@@ -1,0 +1,41 @@
+VERSION "coolbench 1.0"
+
+NS_ :
+
+BS_:
+
+BU_: PLANT ECU
+
+BO_ 784 THERM_SENS_1: 8 PLANT
+ SG_ CoolantInletTemp : 0|16@1- (0.1,0) [-40|150] "degC" ECU
+ SG_ CoolantOutletTemp : 16|16@1- (0.1,0) [-40|150] "degC" ECU
+ SG_ BattTempMax : 32|16@1- (0.1,0) [-40|150] "degC" ECU
+ SG_ AmbientTemp : 48|12@1- (0.1,0) [-40|80] "degC" ECU
+ SG_ Sens1Counter : 60|4@1+ (1,0) [0|15] "" ECU
+
+BO_ 785 THERM_SENS_2: 8 PLANT
+ SG_ CoolantFlow : 0|16@1+ (0.01,0) [0|100] "L/min" ECU
+ SG_ CoolantPressure : 16|16@1+ (0.1,0) [0|500] "kPa" ECU
+ SG_ ValvePosFb : 32|8@1+ (0.5,0) [0|100] "%" ECU
+ SG_ PumpSpeedFb : 40|16@1+ (1,0) [0|6000] "rpm" ECU
+ SG_ Sens2Counter : 56|4@1+ (1,0) [0|15] "" ECU
+
+BO_ 800 THERM_CMD: 8 ECU
+ SG_ PumpDutyCmd : 0|8@1+ (0.5,0) [0|100] "%" PLANT
+ SG_ ValvePosCmd : 8|8@1+ (0.5,0) [0|100] "%" PLANT
+ SG_ CompressorReq : 16|8@1+ (0.5,0) [0|100] "%" PLANT
+ SG_ CmdCounter : 24|4@1+ (1,0) [0|15] "" PLANT
+
+BO_ 801 THERM_STATUS: 8 ECU
+ SG_ Mode : 0|4@1+ (1,0) [0|15] "" PLANT
+ SG_ DeratePct : 8|8@1+ (0.5,0) [0|100] "%" PLANT
+ SG_ DtcBits : 16|16@1+ (1,0) [0|65535] "" PLANT
+ SG_ StatusCounter : 32|4@1+ (1,0) [0|15] "" PLANT
+
+CM_ BO_ 784 "Coolant and battery temperatures, sent by the plant every 100 ms";
+CM_ BO_ 785 "Flow, pressure, valve and pump feedback, sent by the plant every 100 ms";
+CM_ BO_ 800 "Thermal ECU actuator commands, every 100 ms";
+CM_ BO_ 801 "Thermal ECU mode, derate request and diagnostic trouble codes, every 100 ms";
+CM_ SG_ 800 ValvePosCmd "Share of coolant routed through the chiller; the rest goes through the radiator";
+CM_ SG_ 801 DtcBits "Bit 0 PUMP_FLOW_LOW, 1 VALVE_STUCK, 2 SENSOR_T, 3 CAN_TIMEOUT, 4 LOW_PRESSURE, 5 OVERTEMP, 6 COUNTER_ERR";
+VAL_ 801 Mode 0 "OFF" 1 "RADIATOR" 2 "CHILLER" 3 "SAFE" ;

@@ -1,0 +1,24 @@
+<testsuite name="Thermal ECU validation: v3" tests="11" failures="0">
+  <testcase classname="thermal_suite" name="TC01 Nominal drive, 25 C ambient">
+  </testcase>
+  <testcase classname="thermal_suite" name="TC02 8 kW fast charge at 35 C ambient">
+  </testcase>
+  <testcase classname="thermal_suite" name="TC03 Pump stalls during fast charge">
+  </testcase>
+  <testcase classname="thermal_suite" name="TC04 Valve stuck in radiator position when chiller is needed">
+  </testcase>
+  <testcase classname="thermal_suite" name="TC05 Battery temperature sensor shorts high (reads 150 C)">
+  </testcase>
+  <testcase classname="thermal_suite" name="TC06 Battery temperature sensor open (reads -40 C)">
+  </testcase>
+  <testcase classname="thermal_suite" name="TC07 THERM_SENS_1 frames stop (lost CAN node)">
+  </testcase>
+  <testcase classname="thermal_suite" name="TC08 THERM_SENS_2 rolling counter freezes">
+  </testcase>
+  <testcase classname="thermal_suite" name="TC09 Slow coolant leak">
+  </testcase>
+  <testcase classname="thermal_suite" name="TC10 Compressor fails during fast charge">
+  </testcase>
+  <testcase classname="thermal_suite" name="TC11 Cold start at -10 C ambient">
+  </testcase>
+</testsuite>

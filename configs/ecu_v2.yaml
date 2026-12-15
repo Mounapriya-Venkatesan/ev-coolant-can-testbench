@@ -1,0 +1,10 @@
+# Revised calibration after the v1 test findings (see README):
+#  - valve check compares feedback with a slew-limited expected position (v1 false VALVE_STUCK on every move)
+#  - pump flow check compares flow with the flow expected for the lagged duty (v1 detected a stall in 2.1 s)
+#  - control and derate hold the last plausible battery temperature during a sensor fault (v1 requested 100 % derate)
+#  - low-pressure check removes the pump's own head from the reading (v1 detected the leak after flow loss)
+name: v2
+valve_rate_aware: true
+flow_check_mode: expected
+hold_last_plausible: true
+pressure_comp_pump_head: true

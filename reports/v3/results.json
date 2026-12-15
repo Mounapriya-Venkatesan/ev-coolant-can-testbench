@@ -1,0 +1,468 @@
+{
+  "ecu_config": {
+    "name": "v3",
+    "chiller_on_c": 32,
+    "chiller_off_c": 28,
+    "pump_min_pct": 30.0,
+    "pump_gain_pct_per_k": 10.0,
+    "comp_min_pct": 30.0,
+    "comp_gain_pct_per_k": 30,
+    "derate_start_c": 42.0,
+    "derate_full_c": 50.0,
+    "overtemp_c": 45.0,
+    "temp_plausible_min_c": -35.0,
+    "temp_plausible_max_c": 120.0,
+    "sensor_debounce_s": 0.5,
+    "rx_timeout_s": 0.3,
+    "counter_frozen_frames": 5,
+    "flow_low_lpm": 2.0,
+    "flow_check_min_duty_pct": 20.0,
+    "flow_debounce_s": 1.0,
+    "flow_check_mode": "expected",
+    "flow_ratio_min": 0.5,
+    "flow_nominal_lpm_per_pct": 0.2,
+    "pump_tau_s": 0.5,
+    "valve_err_pct": 10.0,
+    "valve_debounce_s": 2.0,
+    "valve_rate_aware": true,
+    "valve_slew_pct_per_s": 20.0,
+    "pressure_low_kpa": 60.0,
+    "pressure_debounce_s": 2.0,
+    "pressure_comp_pump_head": true,
+    "pump_head_kpa_per_lpm2": 0.15,
+    "hold_last_plausible": true,
+    "fault_derate_pct": 50.0
+  },
+  "cases": [
+    {
+      "id": "TC01",
+      "name": "Nominal drive, 25 C ambient",
+      "passed": true,
+      "checks": [
+        {
+          "type": "no_dtc",
+          "spec": {
+            "type": "no_dtc"
+          },
+          "passed": true,
+          "measured": "none"
+        },
+        {
+          "type": "no_derate",
+          "spec": {
+            "type": "no_derate"
+          },
+          "passed": true,
+          "measured": "max derate 0 %"
+        },
+        {
+          "type": "max_batt_temp_below",
+          "spec": {
+            "type": "max_batt_temp_below",
+            "value": 35
+          },
+          "passed": true,
+          "measured": "max battery 31.67 C"
+        }
+      ],
+      "max_batt_c": 31.66769586635405,
+      "dtcs": [],
+      "bus_load": 0.0108009,
+      "frames": 48004
+    },
+    {
+      "id": "TC02",
+      "name": "8 kW fast charge at 35 C ambient",
+      "passed": true,
+      "checks": [
+        {
+          "type": "max_batt_temp_below",
+          "spec": {
+            "type": "max_batt_temp_below",
+            "value": 40
+          },
+          "passed": true,
+          "measured": "max battery 38.23 C"
+        },
+        {
+          "type": "mode_reached",
+          "spec": {
+            "type": "mode_reached",
+            "mode": "CHILLER"
+          },
+          "passed": true,
+          "measured": "CHILLER at 66.5 s"
+        },
+        {
+          "type": "no_dtc",
+          "spec": {
+            "type": "no_dtc"
+          },
+          "passed": true,
+          "measured": "none"
+        },
+        {
+          "type": "no_derate",
+          "spec": {
+            "type": "no_derate"
+          },
+          "passed": true,
+          "measured": "max derate 0 %"
+        }
+      ],
+      "max_batt_c": 38.23457885792158,
+      "dtcs": [],
+      "bus_load": 0.0108006,
+      "frames": 72004
+    },
+    {
+      "id": "TC03",
+      "name": "Pump stalls during fast charge",
+      "passed": true,
+      "checks": [
+        {
+          "type": "dtc_within",
+          "spec": {
+            "type": "dtc_within",
+            "dtc": "PUMP_FLOW_LOW",
+            "after": 600,
+            "within": 1.5
+          },
+          "passed": true,
+          "measured": "PUMP_FLOW_LOW at 601.3 s (+1.3 s)"
+        },
+        {
+          "type": "derate_at_least",
+          "spec": {
+            "type": "derate_at_least",
+            "value": 50
+          },
+          "passed": true,
+          "measured": "max derate 50 %"
+        },
+        {
+          "type": "only_dtcs",
+          "spec": {
+            "type": "only_dtcs",
+            "dtcs": [
+              "PUMP_FLOW_LOW",
+              "OVERTEMP"
+            ]
+          },
+          "passed": true,
+          "measured": "PUMP_FLOW_LOW"
+        }
+      ],
+      "max_batt_c": 38.73682063796193,
+      "dtcs": [
+        "PUMP_FLOW_LOW"
+      ],
+      "bus_load": 0.0108012,
+      "frames": 36004
+    },
+    {
+      "id": "TC04",
+      "name": "Valve stuck in radiator position when chiller is needed",
+      "passed": true,
+      "checks": [
+        {
+          "type": "dtc_within",
+          "spec": {
+            "type": "dtc_within",
+            "dtc": "VALVE_STUCK",
+            "after": 0,
+            "within": 3.0
+          },
+          "passed": true,
+          "measured": "VALVE_STUCK at 2.5 s (+2.5 s)"
+        },
+        {
+          "type": "only_dtcs",
+          "spec": {
+            "type": "only_dtcs",
+            "dtcs": [
+              "VALVE_STUCK"
+            ]
+          },
+          "passed": true,
+          "measured": "VALVE_STUCK"
+        }
+      ],
+      "max_batt_c": 38.85541804566497,
+      "dtcs": [
+        "VALVE_STUCK"
+      ],
+      "bus_load": 0.010809,
+      "frames": 4804
+    },
+    {
+      "id": "TC05",
+      "name": "Battery temperature sensor shorts high (reads 150 C)",
+      "passed": true,
+      "checks": [
+        {
+          "type": "dtc_within",
+          "spec": {
+            "type": "dtc_within",
+            "dtc": "SENSOR_T",
+            "after": 300,
+            "within": 1.0
+          },
+          "passed": true,
+          "measured": "SENSOR_T at 300.4 s (+0.4 s)"
+        },
+        {
+          "type": "only_dtcs",
+          "spec": {
+            "type": "only_dtcs",
+            "dtcs": [
+              "SENSOR_T"
+            ]
+          },
+          "passed": true,
+          "measured": "SENSOR_T"
+        },
+        {
+          "type": "no_derate",
+          "spec": {
+            "type": "no_derate"
+          },
+          "passed": true,
+          "measured": "max derate 0 %"
+        },
+        {
+          "type": "mode_at_end",
+          "spec": {
+            "type": "mode_at_end",
+            "mode": "SAFE"
+          },
+          "passed": true,
+          "measured": "SAFE"
+        }
+      ],
+      "max_batt_c": 30.927068604566962,
+      "dtcs": [
+        "SENSOR_T"
+      ],
+      "bus_load": 0.0108018,
+      "frames": 24004
+    },
+    {
+      "id": "TC06",
+      "name": "Battery temperature sensor open (reads -40 C)",
+      "passed": true,
+      "checks": [
+        {
+          "type": "dtc_within",
+          "spec": {
+            "type": "dtc_within",
+            "dtc": "SENSOR_T",
+            "after": 300,
+            "within": 1.0
+          },
+          "passed": true,
+          "measured": "SENSOR_T at 300.4 s (+0.4 s)"
+        },
+        {
+          "type": "only_dtcs",
+          "spec": {
+            "type": "only_dtcs",
+            "dtcs": [
+              "SENSOR_T"
+            ]
+          },
+          "passed": true,
+          "measured": "SENSOR_T"
+        },
+        {
+          "type": "mode_at_end",
+          "spec": {
+            "type": "mode_at_end",
+            "mode": "SAFE"
+          },
+          "passed": true,
+          "measured": "SAFE"
+        }
+      ],
+      "max_batt_c": 30.927068604566962,
+      "dtcs": [
+        "SENSOR_T"
+      ],
+      "bus_load": 0.0108018,
+      "frames": 24004
+    },
+    {
+      "id": "TC07",
+      "name": "THERM_SENS_1 frames stop (lost CAN node)",
+      "passed": true,
+      "checks": [
+        {
+          "type": "dtc_within",
+          "spec": {
+            "type": "dtc_within",
+            "dtc": "CAN_TIMEOUT",
+            "after": 300,
+            "within": 0.5
+          },
+          "passed": true,
+          "measured": "CAN_TIMEOUT at 300.2 s (+0.2 s)"
+        },
+        {
+          "type": "only_dtcs",
+          "spec": {
+            "type": "only_dtcs",
+            "dtcs": [
+              "CAN_TIMEOUT"
+            ]
+          },
+          "passed": true,
+          "measured": "CAN_TIMEOUT"
+        },
+        {
+          "type": "mode_at_end",
+          "spec": {
+            "type": "mode_at_end",
+            "mode": "SAFE"
+          },
+          "passed": true,
+          "measured": "SAFE"
+        }
+      ],
+      "max_batt_c": 30.926623858757328,
+      "dtcs": [
+        "CAN_TIMEOUT"
+      ],
+      "bus_load": 0.00945135,
+      "frames": 21003
+    },
+    {
+      "id": "TC08",
+      "name": "THERM_SENS_2 rolling counter freezes",
+      "passed": true,
+      "checks": [
+        {
+          "type": "dtc_within",
+          "spec": {
+            "type": "dtc_within",
+            "dtc": "COUNTER_ERR",
+            "after": 300,
+            "within": 1.0
+          },
+          "passed": true,
+          "measured": "COUNTER_ERR at 300.4 s (+0.4 s)"
+        },
+        {
+          "type": "only_dtcs",
+          "spec": {
+            "type": "only_dtcs",
+            "dtcs": [
+              "COUNTER_ERR"
+            ]
+          },
+          "passed": true,
+          "measured": "COUNTER_ERR"
+        }
+      ],
+      "max_batt_c": 30.927089659742297,
+      "dtcs": [
+        "COUNTER_ERR"
+      ],
+      "bus_load": 0.0108018,
+      "frames": 24004
+    },
+    {
+      "id": "TC09",
+      "name": "Slow coolant leak",
+      "passed": true,
+      "checks": [
+        {
+          "type": "dtc_before_flow_loss",
+          "spec": {
+            "type": "dtc_before_flow_loss",
+            "dtc": "LOW_PRESSURE",
+            "after": 300,
+            "loss_frac": 0.1
+          },
+          "passed": true,
+          "measured": "LOW_PRESSURE at 709.8 s, flow -10% at 830.1 s"
+        },
+        {
+          "type": "derate_at_least",
+          "spec": {
+            "type": "derate_at_least",
+            "value": 50
+          },
+          "passed": true,
+          "measured": "max derate 50 %"
+        }
+      ],
+      "max_batt_c": 31.979751864472657,
+      "dtcs": [
+        "PUMP_FLOW_LOW",
+        "LOW_PRESSURE"
+      ],
+      "bus_load": 0.0108009,
+      "frames": 48004
+    },
+    {
+      "id": "TC10",
+      "name": "Compressor fails during fast charge",
+      "passed": true,
+      "checks": [
+        {
+          "type": "derate_before_temp",
+          "spec": {
+            "type": "derate_before_temp",
+            "temp": 45
+          },
+          "passed": true,
+          "measured": "derate at 464.9 s, battery > 45 C at 620.1 s"
+        },
+        {
+          "type": "only_dtcs",
+          "spec": {
+            "type": "only_dtcs",
+            "dtcs": [
+              "OVERTEMP"
+            ]
+          },
+          "passed": true,
+          "measured": "OVERTEMP"
+        }
+      ],
+      "max_batt_c": 49.84604722484015,
+      "dtcs": [
+        "OVERTEMP"
+      ],
+      "bus_load": 0.0108006,
+      "frames": 72004
+    },
+    {
+      "id": "TC11",
+      "name": "Cold start at -10 C ambient",
+      "passed": true,
+      "checks": [
+        {
+          "type": "compressor_never_on",
+          "spec": {
+            "type": "compressor_never_on"
+          },
+          "passed": true,
+          "measured": "max compressor request 0 %"
+        },
+        {
+          "type": "no_dtc",
+          "spec": {
+            "type": "no_dtc"
+          },
+          "passed": true,
+          "measured": "none"
+        }
+      ],
+      "max_batt_c": 1.9822621732632049,
+      "dtcs": [],
+      "bus_load": 0.0108012,
+      "frames": 36004
+    }
+  ]
+}
